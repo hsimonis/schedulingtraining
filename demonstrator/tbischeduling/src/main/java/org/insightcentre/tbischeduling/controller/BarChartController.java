@@ -339,11 +339,15 @@ public class BarChartController extends ChartController {
 		choicesMap.put("JobLowerBound", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("value");
+		attributeNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
 		choicesMap.put("DisjunctiveLowerBound", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("value");
 		attributeNames.add("maxCapacity");
 		attributeNames.add("totalDemand");
+		attributeNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
 		choicesMap.put("CumulativeLowerBound", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("value");

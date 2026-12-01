@@ -94,6 +94,20 @@ public  class DisjunctiveLowerBound extends LowerBound{
     public DisjunctiveResource disjunctiveResource;
 
 /**
+ *  
+ *
+*/
+
+    public Integer minTimeFromEnd;
+
+/**
+ *  
+ *
+*/
+
+    public Integer minTimeFromStart;
+
+/**
  *  No-arg constructor for use in TableView
  *
 */
@@ -113,6 +127,8 @@ public  class DisjunctiveLowerBound extends LowerBound{
     public DisjunctiveLowerBound(ApplicationDataset applicationDataset){
         super(applicationDataset);
         setDisjunctiveResource(null);
+        setMinTimeFromEnd(0);
+        setMinTimeFromStart(0);
         applicationDataset.addDisjunctiveLowerBound(this);
     }
 
@@ -128,13 +144,17 @@ public  class DisjunctiveLowerBound extends LowerBound{
             String name,
             String description,
             Integer value,
-            DisjunctiveResource disjunctiveResource){
+            DisjunctiveResource disjunctiveResource,
+            Integer minTimeFromEnd,
+            Integer minTimeFromStart){
         super(applicationDataset,
             id,
             name,
             description,
             value);
         setDisjunctiveResource(disjunctiveResource);
+        setMinTimeFromEnd(minTimeFromEnd);
+        setMinTimeFromStart(minTimeFromStart);
         applicationDataset.addDisjunctiveLowerBound(this);
     }
 
@@ -144,7 +164,9 @@ public  class DisjunctiveLowerBound extends LowerBound{
             other.name,
             other.description,
             other.value,
-            other.disjunctiveResource);
+            other.disjunctiveResource,
+            other.minTimeFromEnd,
+            other.minTimeFromStart);
     }
 
 /**
@@ -169,6 +191,26 @@ public  class DisjunctiveLowerBound extends LowerBound{
     }
 
 /**
+ *  get attribute minTimeFromEnd
+ *
+ * @return Integer
+*/
+
+    public Integer getMinTimeFromEnd(){
+        return this.minTimeFromEnd;
+    }
+
+/**
+ *  get attribute minTimeFromStart
+ *
+ * @return Integer
+*/
+
+    public Integer getMinTimeFromStart(){
+        return this.minTimeFromStart;
+    }
+
+/**
  *  set attribute disjunctiveResource, mark dataset as dirty, mark dataset as not valid
 @param disjunctiveResource DisjunctiveResource
  *
@@ -176,6 +218,52 @@ public  class DisjunctiveLowerBound extends LowerBound{
 
     public void setDisjunctiveResource(DisjunctiveResource disjunctiveResource){
         this.disjunctiveResource = disjunctiveResource;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute minTimeFromEnd, mark dataset as dirty, mark dataset as not valid
+@param minTimeFromEnd Integer
+ *
+*/
+
+    public void setMinTimeFromEnd(Integer minTimeFromEnd){
+        this.minTimeFromEnd = minTimeFromEnd;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute minTimeFromStart, mark dataset as dirty, mark dataset as not valid
+@param minTimeFromStart Integer
+ *
+*/
+
+    public void setMinTimeFromStart(Integer minTimeFromStart){
+        this.minTimeFromStart = minTimeFromStart;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute minTimeFromEnd, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incMinTimeFromEnd(){
+        this.minTimeFromEnd++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute minTimeFromStart, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incMinTimeFromStart(){
+        this.minTimeFromStart++;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -197,7 +285,7 @@ public  class DisjunctiveLowerBound extends LowerBound{
 */
 
     public String prettyString(){
-        return ""+ " " +getId()+ " " +getName()+ " " +getDescription()+ " " +getValue()+ " " +getDisjunctiveResource().toColumnString();
+        return ""+ " " +getId()+ " " +getName()+ " " +getDescription()+ " " +getValue()+ " " +getDisjunctiveResource().toColumnString()+ " " +getMinTimeFromEnd()+ " " +getMinTimeFromStart();
     }
 
 /**
@@ -223,7 +311,9 @@ public  class DisjunctiveLowerBound extends LowerBound{
             " name=\""+toXMLName()+"\""+
             " description=\""+toXMLDescription()+"\""+
             " value=\""+toXMLValue()+"\""+
-            " disjunctiveResource=\""+toXMLDisjunctiveResource()+"\""+" />");
+            " disjunctiveResource=\""+toXMLDisjunctiveResource()+"\""+
+            " minTimeFromEnd=\""+toXMLMinTimeFromEnd()+"\""+
+            " minTimeFromStart=\""+toXMLMinTimeFromStart()+"\""+" />");
      }
 
 /**
@@ -237,17 +327,37 @@ public  class DisjunctiveLowerBound extends LowerBound{
     }
 
 /**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLMinTimeFromEnd(){
+        return this.getMinTimeFromEnd().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLMinTimeFromStart(){
+        return this.getMinTimeFromStart().toString();
+    }
+
+/**
  * show object as one row in an HTML table
  * 
  * @return String of form <tr>...</tr>
 */
 
     public static String toHTMLLabels(){
-        return "<tr><th>DisjunctiveLowerBound</th>"+"<th>Name</th>"+"<th>Value</th>"+"<th>Description</th>"+"<th>DisjunctiveResource</th>"+"</tr>";
+        return "<tr><th>DisjunctiveLowerBound</th>"+"<th>Name</th>"+"<th>Value</th>"+"<th>Description</th>"+"<th>DisjunctiveResource</th>"+"<th>MinTimeFromStart</th>"+"<th>MinTimeFromEnd</th>"+"</tr>";
     }
 
     public String toHTML(){
-        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getValue()+"</td>"+ " " +"<td>"+getDescription()+"</td>"+ " " +"<td>"+getDisjunctiveResource().toColumnString()+"</td>"+"</tr>";
+        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getValue()+"</td>"+ " " +"<td>"+getDescription()+"</td>"+ " " +"<td>"+getDisjunctiveResource().toColumnString()+"</td>"+ " " +"<td>"+getMinTimeFromStart()+"</td>"+ " " +"<td>"+getMinTimeFromEnd()+"</td>"+"</tr>";
     }
 
 /**
@@ -370,6 +480,12 @@ public  class DisjunctiveLowerBound extends LowerBound{
       if(!this.getDisjunctiveResource().applicationSame(b.getDisjunctiveResource())){
          System.out.println("DisjunctiveResource");
         }
+      if(!this.getMinTimeFromEnd().equals(b.getMinTimeFromEnd())){
+         System.out.println("MinTimeFromEnd");
+        }
+      if(!this.getMinTimeFromStart().equals(b.getMinTimeFromStart())){
+         System.out.println("MinTimeFromStart");
+        }
       if(!this.getName().equals(b.getName())){
          System.out.println("Name");
         }
@@ -378,6 +494,8 @@ public  class DisjunctiveLowerBound extends LowerBound{
         }
         return  this.getDescription().equals(b.getDescription()) &&
           this.getDisjunctiveResource().applicationSame(b.getDisjunctiveResource()) &&
+          this.getMinTimeFromEnd().equals(b.getMinTimeFromEnd()) &&
+          this.getMinTimeFromStart().equals(b.getMinTimeFromStart()) &&
           this.getName().equals(b.getName()) &&
           this.getValue().equals(b.getValue());
     }

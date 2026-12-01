@@ -1253,6 +1253,8 @@ public DurationDisplay getDurationDisplay(String attributeName,
                         getInteger("value",attributes,0),
                         null,
                         getInteger("maxCapacity",attributes,0),
+                        getInteger("minTimeFromEnd",attributes,0),
+                        getInteger("minTimeFromStart",attributes,0),
                         getInteger("totalDemand",attributes,0)
                         ));
             } else if (qname.equals("cumulativeNeed")) {
@@ -1367,7 +1369,9 @@ public DurationDisplay getDurationDisplay(String attributeName,
                         getString("name", attributes, "dummy"),
                         getString("description",attributes,""),
                         getInteger("value",attributes,0),
-                        null
+                        null,
+                        getInteger("minTimeFromEnd",attributes,0),
+                        getInteger("minTimeFromStart",attributes,0)
                         ));
             } else if (qname.equals("disjunctiveResource")) {
                 assert (base != null);

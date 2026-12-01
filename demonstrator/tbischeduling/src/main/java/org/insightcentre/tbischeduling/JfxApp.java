@@ -61,7 +61,9 @@ public class JfxApp extends GeneratedJfxApp {
                 base.setDataGeneratorProperty(q);
                 base.setGanttProperty(createGanttProperties(base));
                 base.setHasDisjunctive(true);
-                workingDir = getProperty("user.dir");
+                //??? temporary fix for interactive version
+                workingDir = "./";
+//                workingDir = getProperty("user.dir");
                 if (!workingDir.endsWith("/")){
                     workingDir = workingDir + "/";
                 }
@@ -457,8 +459,9 @@ public class JfxApp extends GeneratedJfxApp {
         @Override
     public void LoadCFSNoWaitFileAction(Scenario base) {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Load CFSNoWait Datafile");
-        fileChooser.setInitialDirectory(new File(workingDir+"cfsnowait/"));
+        fileChooser.setTitle("Load CFSSomeWait Datafile");
+        info("workingDir "+workingDir);
+        fileChooser.setInitialDirectory(new File(workingDir+"cfssomewait/"));
         fileChooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("CFS Files", "*.txt"));
 //                fileChooser.setInitialFileName("t20m10r3-1.pl.json");
@@ -469,7 +472,7 @@ public class JfxApp extends GeneratedJfxApp {
                 setStatus("Reading file "+selected.getName());
                 info("Opening File: " + selected.getCanonicalPath()+" name "+selected.getName());
                 base.setDataFile(selected.getName());
-                new ReadCFSNoWaitFile(base,selected);
+                new ReadCFSSomeWaitFile(base,selected,NoWaitType.NoWait);
                 setTitle(applicationTitle+" ("+selected.getName()+")");
             } catch(IOException e){
                 severe("IOException "+e.getMessage());

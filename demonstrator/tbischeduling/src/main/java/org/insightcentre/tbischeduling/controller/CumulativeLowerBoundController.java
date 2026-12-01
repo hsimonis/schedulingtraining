@@ -45,6 +45,12 @@ public class CumulativeLowerBoundController extends Table3Controller {
 	@FXML
 	private TableColumn<CumulativeLowerBound, Integer> totalDemand;
 
+	@FXML
+	private TableColumn<CumulativeLowerBound, Integer> minTimeFromStart;
+
+	@FXML
+	private TableColumn<CumulativeLowerBound, Integer> minTimeFromEnd;
+
 	private GeneratedJfxApp mainApp;
 
 	@Override
@@ -87,6 +93,14 @@ public class CumulativeLowerBoundController extends Table3Controller {
 		totalDemand.setCellValueFactory(new PropertyValueFactory<>("totalDemand"));
 		totalDemand.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
 		totalDemand.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setTotalDemand(event.getNewValue()); mainApp.reset();});
+		choices.add("minTimeFromStart");
+		minTimeFromStart.setCellValueFactory(new PropertyValueFactory<>("minTimeFromStart"));
+		minTimeFromStart.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		minTimeFromStart.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setMinTimeFromStart(event.getNewValue()); mainApp.reset();});
+		choices.add("minTimeFromEnd");
+		minTimeFromEnd.setCellValueFactory(new PropertyValueFactory<>("minTimeFromEnd"));
+		minTimeFromEnd.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		minTimeFromEnd.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setMinTimeFromEnd(event.getNewValue()); mainApp.reset();});
 		initialize(choices);
 	}
 

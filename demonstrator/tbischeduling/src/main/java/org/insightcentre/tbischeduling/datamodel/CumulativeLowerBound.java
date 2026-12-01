@@ -105,6 +105,20 @@ public  class CumulativeLowerBound extends LowerBound{
  *
 */
 
+    public Integer minTimeFromEnd;
+
+/**
+ *  
+ *
+*/
+
+    public Integer minTimeFromStart;
+
+/**
+ *  
+ *
+*/
+
     public Integer totalDemand;
 
 /**
@@ -128,6 +142,8 @@ public  class CumulativeLowerBound extends LowerBound{
         super(applicationDataset);
         setCumulativeResource(null);
         setMaxCapacity(0);
+        setMinTimeFromEnd(0);
+        setMinTimeFromStart(0);
         setTotalDemand(0);
         applicationDataset.addCumulativeLowerBound(this);
     }
@@ -146,6 +162,8 @@ public  class CumulativeLowerBound extends LowerBound{
             Integer value,
             CumulativeResource cumulativeResource,
             Integer maxCapacity,
+            Integer minTimeFromEnd,
+            Integer minTimeFromStart,
             Integer totalDemand){
         super(applicationDataset,
             id,
@@ -154,6 +172,8 @@ public  class CumulativeLowerBound extends LowerBound{
             value);
         setCumulativeResource(cumulativeResource);
         setMaxCapacity(maxCapacity);
+        setMinTimeFromEnd(minTimeFromEnd);
+        setMinTimeFromStart(minTimeFromStart);
         setTotalDemand(totalDemand);
         applicationDataset.addCumulativeLowerBound(this);
     }
@@ -166,6 +186,8 @@ public  class CumulativeLowerBound extends LowerBound{
             other.value,
             other.cumulativeResource,
             other.maxCapacity,
+            other.minTimeFromEnd,
+            other.minTimeFromStart,
             other.totalDemand);
     }
 
@@ -198,6 +220,26 @@ public  class CumulativeLowerBound extends LowerBound{
 
     public Integer getMaxCapacity(){
         return this.maxCapacity;
+    }
+
+/**
+ *  get attribute minTimeFromEnd
+ *
+ * @return Integer
+*/
+
+    public Integer getMinTimeFromEnd(){
+        return this.minTimeFromEnd;
+    }
+
+/**
+ *  get attribute minTimeFromStart
+ *
+ * @return Integer
+*/
+
+    public Integer getMinTimeFromStart(){
+        return this.minTimeFromStart;
     }
 
 /**
@@ -235,6 +277,30 @@ public  class CumulativeLowerBound extends LowerBound{
     }
 
 /**
+ *  set attribute minTimeFromEnd, mark dataset as dirty, mark dataset as not valid
+@param minTimeFromEnd Integer
+ *
+*/
+
+    public void setMinTimeFromEnd(Integer minTimeFromEnd){
+        this.minTimeFromEnd = minTimeFromEnd;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute minTimeFromStart, mark dataset as dirty, mark dataset as not valid
+@param minTimeFromStart Integer
+ *
+*/
+
+    public void setMinTimeFromStart(Integer minTimeFromStart){
+        this.minTimeFromStart = minTimeFromStart;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  set attribute totalDemand, mark dataset as dirty, mark dataset as not valid
 @param totalDemand Integer
  *
@@ -253,6 +319,28 @@ public  class CumulativeLowerBound extends LowerBound{
 
     public void incMaxCapacity(){
         this.maxCapacity++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute minTimeFromEnd, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incMinTimeFromEnd(){
+        this.minTimeFromEnd++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute minTimeFromStart, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incMinTimeFromStart(){
+        this.minTimeFromStart++;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -285,7 +373,7 @@ public  class CumulativeLowerBound extends LowerBound{
 */
 
     public String prettyString(){
-        return ""+ " " +getId()+ " " +getName()+ " " +getDescription()+ " " +getValue()+ " " +getCumulativeResource().toColumnString()+ " " +getMaxCapacity()+ " " +getTotalDemand();
+        return ""+ " " +getId()+ " " +getName()+ " " +getDescription()+ " " +getValue()+ " " +getCumulativeResource().toColumnString()+ " " +getMaxCapacity()+ " " +getMinTimeFromEnd()+ " " +getMinTimeFromStart()+ " " +getTotalDemand();
     }
 
 /**
@@ -313,6 +401,8 @@ public  class CumulativeLowerBound extends LowerBound{
             " value=\""+toXMLValue()+"\""+
             " cumulativeResource=\""+toXMLCumulativeResource()+"\""+
             " maxCapacity=\""+toXMLMaxCapacity()+"\""+
+            " minTimeFromEnd=\""+toXMLMinTimeFromEnd()+"\""+
+            " minTimeFromStart=\""+toXMLMinTimeFromStart()+"\""+
             " totalDemand=\""+toXMLTotalDemand()+"\""+" />");
      }
 
@@ -342,6 +432,26 @@ public  class CumulativeLowerBound extends LowerBound{
  * @return String
 */
 
+    String toXMLMinTimeFromEnd(){
+        return this.getMinTimeFromEnd().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLMinTimeFromStart(){
+        return this.getMinTimeFromStart().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
     String toXMLTotalDemand(){
         return this.getTotalDemand().toString();
     }
@@ -353,11 +463,11 @@ public  class CumulativeLowerBound extends LowerBound{
 */
 
     public static String toHTMLLabels(){
-        return "<tr><th>CumulativeLowerBound</th>"+"<th>Name</th>"+"<th>Value</th>"+"<th>Description</th>"+"<th>CumulativeResource</th>"+"<th>MaxCapacity</th>"+"<th>TotalDemand</th>"+"</tr>";
+        return "<tr><th>CumulativeLowerBound</th>"+"<th>Name</th>"+"<th>Value</th>"+"<th>Description</th>"+"<th>CumulativeResource</th>"+"<th>MaxCapacity</th>"+"<th>TotalDemand</th>"+"<th>MinTimeFromStart</th>"+"<th>MinTimeFromEnd</th>"+"</tr>";
     }
 
     public String toHTML(){
-        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getValue()+"</td>"+ " " +"<td>"+getDescription()+"</td>"+ " " +"<td>"+getCumulativeResource().toColumnString()+"</td>"+ " " +"<td>"+getMaxCapacity()+"</td>"+ " " +"<td>"+getTotalDemand()+"</td>"+"</tr>";
+        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getValue()+"</td>"+ " " +"<td>"+getDescription()+"</td>"+ " " +"<td>"+getCumulativeResource().toColumnString()+"</td>"+ " " +"<td>"+getMaxCapacity()+"</td>"+ " " +"<td>"+getTotalDemand()+"</td>"+ " " +"<td>"+getMinTimeFromStart()+"</td>"+ " " +"<td>"+getMinTimeFromEnd()+"</td>"+"</tr>";
     }
 
 /**
@@ -483,6 +593,12 @@ public  class CumulativeLowerBound extends LowerBound{
       if(!this.getMaxCapacity().equals(b.getMaxCapacity())){
          System.out.println("MaxCapacity");
         }
+      if(!this.getMinTimeFromEnd().equals(b.getMinTimeFromEnd())){
+         System.out.println("MinTimeFromEnd");
+        }
+      if(!this.getMinTimeFromStart().equals(b.getMinTimeFromStart())){
+         System.out.println("MinTimeFromStart");
+        }
       if(!this.getName().equals(b.getName())){
          System.out.println("Name");
         }
@@ -495,6 +611,8 @@ public  class CumulativeLowerBound extends LowerBound{
         return  this.getCumulativeResource().applicationSame(b.getCumulativeResource()) &&
           this.getDescription().equals(b.getDescription()) &&
           this.getMaxCapacity().equals(b.getMaxCapacity()) &&
+          this.getMinTimeFromEnd().equals(b.getMinTimeFromEnd()) &&
+          this.getMinTimeFromStart().equals(b.getMinTimeFromStart()) &&
           this.getName().equals(b.getName()) &&
           this.getTotalDemand().equals(b.getTotalDemand()) &&
           this.getValue().equals(b.getValue());

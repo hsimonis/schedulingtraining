@@ -450,9 +450,52 @@ public class CreateData {
         }
     }
 
+    static Hashtable<Task,Integer> timeFromStartHash;
+    static Hashtable<Task,Integer> timeFromEndHash;
     private static void computeLowerBounds(Scenario base){
+        calculateTimesFromStartEnd(base);
         for(CumulativeResource c:base.getListCumulativeResource()){
             computeCumulativeBound(base,c);
+        }
+        int totalCumulativeBound = base.getListCumulativeLowerBound().stream().mapToInt(CreateData::totalBound).max().orElse(0);
+        info("Total cumulative bound "+totalCumulativeBound);
+        int totalJobBound =base.getListJobLowerBound().stream().mapToInt(JobLowerBound::getValue).max().orElse(0);
+        info("Total job bound "+totalJobBound);
+        int totalDisjunctiveBound = base.getListDisjunctiveLowerBound().stream().mapToInt(CreateData::totalBound).max().orElse(0);
+        info("Total disjunctive bound "+totalDisjunctiveBound);
+    }
+
+    private static int totalBound(CumulativeLowerBound clb){
+        return clb.getValue()+clb.getMinTimeFromStart()+clb.getMinTimeFromEnd();
+    }
+    private static int totalBound(DisjunctiveLowerBound dlb){
+        return dlb.getValue()+dlb.getMinTimeFromStart()+dlb.getMinTimeFromEnd();
+    }
+
+    // this only works for linear chains of tasks inside a job
+    private static void calculateTimesFromStartEnd(Scenario base){
+        timeFromStartHash = new Hashtable<>();
+        timeFromEndHash = new Hashtable<>();
+        Map<Job,List<Task>> taskMap = base.getListTask().stream().collect(groupingBy(Task::getJob));
+        for(Job j:taskMap.keySet()){
+            List<Task> taskPerJob = taskMap.get(j).stream().sorted(Comparator.comparing(Task::getStage)).toList();
+            int timeFromStart = 0;
+            for(Task t:taskPerJob){
+                timeFromStartHash.put(t,timeFromStart);
+                timeFromStart += t.getDuration();
+            }
+            JobLowerBound jlb = new JobLowerBound(base);
+            jlb.setJob(j);
+            jlb.setValue(timeFromStart);
+            jlb.setName("JLB "+j.getName());
+            jlb.setDescription("Sum of task durations");
+            List<Task> taskPerJobReversed = taskMap.get(j).stream().sorted(Comparator.comparing(Task::getStage).reversed()).toList();
+            int timeFromEnd = 0;
+            for(Task t:taskPerJobReversed){
+                timeFromEndHash.put(t,timeFromEnd);
+                timeFromEnd += t.getDuration();
+            }
+
         }
     }
 
@@ -475,6 +518,33 @@ public class CreateData {
         clb.setTotalDemand(totalEnergy);
         clb.setValue(bound);
         List<Task> tasks = base.getListTask().stream().filter(x->demandFor(x,hash)>0).toList();
+        int minTimeFromStart = tasks.stream().mapToInt(CreateData::timeFromStart).min().orElse(0);
+        int minTimeFromEnd = tasks.stream().mapToInt(CreateData::timeFromEnd).min().orElse(0);
+        clb.setMinTimeFromStart(minTimeFromStart);
+        clb.setMinTimeFromEnd(minTimeFromEnd);
+        info("Cumulative Bound "+bound+" fromStart "+minTimeFromStart+" fromEnd "+minTimeFromEnd);
+
+        // take all tasks with more than half resource use plus the longest task with exactly half resource use
+        List<Task> disjunctive = new ArrayList<>(base.getListTask().stream().filter(x -> moreThanHalf(x, hash, maxCapacity)).toList());
+        List<Task> exactlyHalf = base.getListTask().stream().
+                filter(x->exactlyHalf(x,hash,maxCapacity)).
+                sorted(Comparator.comparing((Task::getDuration)).reversed()).toList();
+        if (!disjunctive.isEmpty()) {
+            if (!exactlyHalf.isEmpty()){
+                disjunctive.add(exactlyHalf.get(0));
+            }
+            int disjunctiveBound = disjunctive.stream().mapToInt(Task::getDuration).sum();
+            DisjunctiveLowerBound dlb = new DisjunctiveLowerBound(base);
+            dlb.setName("DLB " + c.getName());
+            dlb.setDescription("Derived disjunctiveBound");
+            dlb.setValue(disjunctiveBound);
+            int disjMinTimeFromStart = disjunctive.stream().mapToInt(CreateData::timeFromStart).min().orElse(0);
+            int disjMinTimeFromEnd = disjunctive.stream().mapToInt(CreateData::timeFromEnd).min().orElse(0);
+            dlb.setMinTimeFromStart(disjMinTimeFromStart);
+            dlb.setMinTimeFromEnd(disjMinTimeFromEnd);
+            info("Disjunctive " + disjunctive.size() + " exactly half "+exactlyHalf.size()+" bound " + disjunctiveBound + " fromStart " + disjMinTimeFromStart + " fromEnd " + disjMinTimeFromEnd);
+        }
+
         for(Task t1:tasks){
             for(Task t2:tasks){
                 if (t1.getNr() < t2.getNr() && demandFor(t1,hash)+demandFor(t2,hash) > maxCapacity){
@@ -482,6 +552,14 @@ public class CreateData {
                 }
             }
         }
+    }
+
+    private static int timeFromStart(Task t){
+        return timeFromStartHash.get(t);
+    }
+
+    private static int timeFromEnd(Task t){
+        return timeFromEndHash.get(t);
     }
 
     private static int energyFor(Task t,Hashtable<ProcessStep,CumulativeNeed> hash){
@@ -497,6 +575,17 @@ public class CreateData {
             return cn.getDemand();
         }
         return 0;
+    }
+
+    private static boolean moreThanHalf(Task t,Hashtable<ProcessStep,CumulativeNeed> hash,int capacity){
+        CumulativeNeed cn = hash.get(t.getProcessStep());
+        return cn != null && cn.getDemand() > capacity/2;
+
+    }
+    private static boolean exactlyHalf(Task t,Hashtable<ProcessStep,CumulativeNeed> hash,int capacity){
+        CumulativeNeed cn = hash.get(t.getProcessStep());
+        return cn != null && cn.getDemand() == capacity/2;
+
     }
 
 }

@@ -630,6 +630,8 @@ public class PieChartController extends ChartController {
 		attributeNames.add("value");
 		attributeNames.add("description");
 		attributeNames.add("disjunctiveResource");
+		attributeNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
 		choicesMap.put("DisjunctiveLowerBound", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("name");
@@ -638,6 +640,8 @@ public class PieChartController extends ChartController {
 		attributeNames.add("cumulativeResource");
 		attributeNames.add("maxCapacity");
 		attributeNames.add("totalDemand");
+		attributeNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
 		choicesMap.put("CumulativeLowerBound", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("name");

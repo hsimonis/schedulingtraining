@@ -39,6 +39,12 @@ public class DisjunctiveLowerBoundController extends Table3Controller {
 	@FXML
 	private TableColumn<DisjunctiveLowerBound, DisjunctiveResource> disjunctiveResource;
 
+	@FXML
+	private TableColumn<DisjunctiveLowerBound, Integer> minTimeFromStart;
+
+	@FXML
+	private TableColumn<DisjunctiveLowerBound, Integer> minTimeFromEnd;
+
 	private GeneratedJfxApp mainApp;
 
 	@Override
@@ -73,6 +79,14 @@ public class DisjunctiveLowerBoundController extends Table3Controller {
 		description.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setDescription(event.getNewValue()); mainApp.reset();});
 		choices.add("disjunctiveResource");
 		disjunctiveResource.setCellValueFactory(new PropertyValueFactory<>("disjunctiveResource"));
+		choices.add("minTimeFromStart");
+		minTimeFromStart.setCellValueFactory(new PropertyValueFactory<>("minTimeFromStart"));
+		minTimeFromStart.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		minTimeFromStart.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setMinTimeFromStart(event.getNewValue()); mainApp.reset();});
+		choices.add("minTimeFromEnd");
+		minTimeFromEnd.setCellValueFactory(new PropertyValueFactory<>("minTimeFromEnd"));
+		minTimeFromEnd.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		minTimeFromEnd.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setMinTimeFromEnd(event.getNewValue()); mainApp.reset();});
 		initialize(choices);
 	}
 

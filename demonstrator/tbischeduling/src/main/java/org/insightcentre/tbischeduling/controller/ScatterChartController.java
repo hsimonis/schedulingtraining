@@ -954,6 +954,10 @@ public class ScatterChartController extends ChartXYFilterController {
 		filterNames.add("value");
 		filterNames.add("description");
 		filterNames.add("disjunctiveResource");
+		attributeNames.add("minTimeFromStart");
+		filterNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
+		filterNames.add("minTimeFromEnd");
 		choicesMap.put("DisjunctiveLowerBound", attributeNames);
 		filterMap.put("DisjunctiveLowerBound", filterNames);
 		attributeNames = FXCollections.observableArrayList();
@@ -968,6 +972,10 @@ public class ScatterChartController extends ChartXYFilterController {
 		filterNames.add("maxCapacity");
 		attributeNames.add("totalDemand");
 		filterNames.add("totalDemand");
+		attributeNames.add("minTimeFromStart");
+		filterNames.add("minTimeFromStart");
+		attributeNames.add("minTimeFromEnd");
+		filterNames.add("minTimeFromEnd");
 		choicesMap.put("CumulativeLowerBound", attributeNames);
 		filterMap.put("CumulativeLowerBound", filterNames);
 		attributeNames = FXCollections.observableArrayList();

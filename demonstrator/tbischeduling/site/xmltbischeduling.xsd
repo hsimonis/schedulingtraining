@@ -78,6 +78,8 @@
 			<xs:attribute name="value" use="required" type="xs:integer"/>
 			<xs:attribute name="cumulativeResource" use="required" type="xs:IDREF"/>
 			<xs:attribute name="maxCapacity" use="required" type="xs:integer"/>
+			<xs:attribute name="minTimeFromEnd" use="required" type="xs:integer"/>
+			<xs:attribute name="minTimeFromStart" use="required" type="xs:integer"/>
 			<xs:attribute name="totalDemand" use="required" type="xs:integer"/>
 		</xs:complexType>
 	</xs:element>
@@ -193,6 +195,8 @@
 			<xs:attribute name="description" use="required" type="xs:string"/>
 			<xs:attribute name="value" use="required" type="xs:integer"/>
 			<xs:attribute name="disjunctiveResource" use="required" type="xs:IDREF"/>
+			<xs:attribute name="minTimeFromEnd" use="required" type="xs:integer"/>
+			<xs:attribute name="minTimeFromStart" use="required" type="xs:integer"/>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="disjunctiveResource">
