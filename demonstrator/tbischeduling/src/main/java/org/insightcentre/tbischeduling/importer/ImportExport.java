@@ -40,7 +40,8 @@ public class ImportExport extends ImportCSV{
                     assert(gap.isEmpty());
 
                     //skip over deduced stuff
-                    col = 51;
+ //                   col = 51;
+                    col=42;
                     String fsCPOType = nextLine[col++];
                     double fsCPOTime = readDouble(nextLine[col++]);
                     int fsCPOCost = readInteger(nextLine[col++]);

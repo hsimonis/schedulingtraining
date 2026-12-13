@@ -35,9 +35,9 @@ public class IntermediateResults extends AbstractReport {
 
     public static void main(String[] args) {
         Scenario base = new Scenario();
-//        new ImportExport(base,"reports/","export.csv");
-//        new ExportReport(base,"reports/").produce("exportReport","Export Report","H. Simonis");
-        compareSolvers(base);
+        new ImportExport(base,"reports/","export1.csv");
+        new ExportReport(base,"reports/").produce("exportReport","Export Report","H. Simonis");
+//        compareSolvers(base);
 //        compareVariants(base);
 
      }
@@ -188,7 +188,7 @@ public class IntermediateResults extends AbstractReport {
             while(scanner.hasNext()) {
                 double cost = scanner.nextDouble();
                 double time = scanner.nextDouble();
-//                info("intermed "+cost+" "+time);
+                info("intermed "+cost+" "+time);
                 IntermediateSolution is = new IntermediateSolution(base);
                 is.setSolverRun(run);
                 is.setName("LS"+nr);

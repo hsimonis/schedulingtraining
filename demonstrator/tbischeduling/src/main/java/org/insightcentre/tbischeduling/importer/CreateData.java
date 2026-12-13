@@ -463,6 +463,9 @@ public class CreateData {
         info("Total job bound "+totalJobBound);
         int totalDisjunctiveBound = base.getListDisjunctiveLowerBound().stream().mapToInt(CreateData::totalBound).max().orElse(0);
         info("Total disjunctive bound "+totalDisjunctiveBound);
+        base.setJLB(totalJobBound);
+        base.setCLB(totalCumulativeBound);
+        base.setDLB(totalDisjunctiveBound);
     }
 
     private static int totalBound(CumulativeLowerBound clb){

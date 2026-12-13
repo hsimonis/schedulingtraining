@@ -53,6 +53,12 @@ public class ScatterChartController extends ChartXYFilterController {
 		filterNames.add("hasDowntime");
 		filterNames.add("hasSetupTime");
 		filterNames.add("hasTransportTime");
+		attributeNames.add("jLB");
+		filterNames.add("jLB");
+		attributeNames.add("cLB");
+		filterNames.add("cLB");
+		attributeNames.add("dLB");
+		filterNames.add("dLB");
 		choicesMap.put("Scenario", attributeNames);
 		filterMap.put("Scenario", filterNames);
 		attributeNames = FXCollections.observableArrayList();

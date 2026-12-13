@@ -431,6 +431,8 @@
 			<xs:attribute name="id" use="required" type="xs:ID"/>
 			<xs:attribute name="name" use="required" type="xs:string"/>
 			<xs:attribute name="valid" use="required" type="xs:boolean"/>
+			<xs:attribute name="cLB" use="required" type="xs:integer"/>
+			<xs:attribute name="dLB" use="required" type="xs:integer"/>
 			<xs:attribute name="dataFile" use="required" type="xs:string"/>
 			<xs:attribute name="dataFileVersionNumber" use="required" type="xs:double"/>
 			<xs:attribute name="dataGeneratorProperty" use="required" type="xs:IDREF"/>
@@ -448,6 +450,7 @@
 			<xs:attribute name="hasWiP" use="required" type="xs:boolean"/>
 			<xs:attribute name="homeDir" use="required" type="xs:string"/>
 			<xs:attribute name="horizon" use="required" type="xs:integer"/>
+			<xs:attribute name="jLB" use="required" type="xs:integer"/>
 			<xs:attribute name="solverProperty" use="required" type="xs:IDREF"/>
 			<xs:attribute name="startDateTime" use="required" type="xs:dateTime"/>
 			<xs:attribute name="timeResolution" use="required" type="xs:integer"/>

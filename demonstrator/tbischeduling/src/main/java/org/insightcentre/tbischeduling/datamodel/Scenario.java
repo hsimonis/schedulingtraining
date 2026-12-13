@@ -91,6 +91,20 @@ public  class Scenario extends ApplicationDataset{
  *
 */
 
+    public Integer cLB;
+
+/**
+ *  
+ *
+*/
+
+    public Integer dLB;
+
+/**
+ *  
+ *
+*/
+
     public String dataFile;
 
 /**
@@ -226,6 +240,13 @@ public  class Scenario extends ApplicationDataset{
  *
 */
 
+    public Integer jLB;
+
+/**
+ *  
+ *
+*/
+
     public SolverProperty solverProperty;
 
 /**
@@ -261,6 +282,8 @@ public  class Scenario extends ApplicationDataset{
 
     public Scenario(ApplicationDataset applicationDataset){
         super(applicationDataset);
+        setCLB(0);
+        setDLB(0);
         setDataFile("");
         setDataFileVersionNumber(0.0);
         setDataGeneratorProperty(null);
@@ -278,6 +301,7 @@ public  class Scenario extends ApplicationDataset{
         setHasWiP(true);
         setHomeDir("");
         setHorizon(0);
+        setJLB(0);
         setSolverProperty(null);
         setStartDateTime(new DateTime());
         setTimeResolution(0);
@@ -295,6 +319,8 @@ public  class Scenario extends ApplicationDataset{
             Integer id,
             String name,
             Boolean valid,
+            Integer cLB,
+            Integer dLB,
             String dataFile,
             Double dataFileVersionNumber,
             DataGeneratorProperty dataGeneratorProperty,
@@ -312,6 +338,7 @@ public  class Scenario extends ApplicationDataset{
             Boolean hasWiP,
             String homeDir,
             Integer horizon,
+            Integer jLB,
             SolverProperty solverProperty,
             DateTime startDateTime,
             Integer timeResolution){
@@ -319,6 +346,8 @@ public  class Scenario extends ApplicationDataset{
             id,
             name,
             valid);
+        setCLB(cLB);
+        setDLB(dLB);
         setDataFile(dataFile);
         setDataFileVersionNumber(dataFileVersionNumber);
         setDataGeneratorProperty(dataGeneratorProperty);
@@ -336,6 +365,7 @@ public  class Scenario extends ApplicationDataset{
         setHasWiP(hasWiP);
         setHomeDir(homeDir);
         setHorizon(horizon);
+        setJLB(jLB);
         setSolverProperty(solverProperty);
         setStartDateTime(startDateTime);
         setTimeResolution(timeResolution);
@@ -347,6 +377,8 @@ public  class Scenario extends ApplicationDataset{
             other.id,
             other.name,
             other.valid,
+            other.cLB,
+            other.dLB,
             other.dataFile,
             other.dataFileVersionNumber,
             other.dataGeneratorProperty,
@@ -364,6 +396,7 @@ public  class Scenario extends ApplicationDataset{
             other.hasWiP,
             other.homeDir,
             other.horizon,
+            other.jLB,
             other.solverProperty,
             other.startDateTime,
             other.timeResolution);
@@ -372,6 +405,26 @@ public  class Scenario extends ApplicationDataset{
     public Boolean remove(){
         // ignored, you can not remove a dataset like this
         return true;
+    }
+
+/**
+ *  get attribute cLB
+ *
+ * @return Integer
+*/
+
+    public Integer getCLB(){
+        return this.cLB;
+    }
+
+/**
+ *  get attribute dLB
+ *
+ * @return Integer
+*/
+
+    public Integer getDLB(){
+        return this.dLB;
     }
 
 /**
@@ -609,6 +662,16 @@ public  class Scenario extends ApplicationDataset{
     }
 
 /**
+ *  get attribute jLB
+ *
+ * @return Integer
+*/
+
+    public Integer getJLB(){
+        return this.jLB;
+    }
+
+/**
  *  get attribute solverProperty
  *
  * @return SolverProperty
@@ -636,6 +699,30 @@ public  class Scenario extends ApplicationDataset{
 
     public Integer getTimeResolution(){
         return this.timeResolution;
+    }
+
+/**
+ *  set attribute cLB, mark dataset as dirty, mark dataset as not valid
+@param cLB Integer
+ *
+*/
+
+    public void setCLB(Integer cLB){
+        this.cLB = cLB;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute dLB, mark dataset as dirty, mark dataset as not valid
+@param dLB Integer
+ *
+*/
+
+    public void setDLB(Integer dLB){
+        this.dLB = dLB;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
     }
 
 /**
@@ -843,6 +930,18 @@ public  class Scenario extends ApplicationDataset{
     }
 
 /**
+ *  set attribute jLB, mark dataset as dirty, mark dataset as not valid
+@param jLB Integer
+ *
+*/
+
+    public void setJLB(Integer jLB){
+        this.jLB = jLB;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  set attribute solverProperty, mark dataset as dirty, mark dataset as not valid
 @param solverProperty SolverProperty
  *
@@ -874,6 +973,28 @@ public  class Scenario extends ApplicationDataset{
 
     public void setTimeResolution(Integer timeResolution){
         this.timeResolution = timeResolution;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute cLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incCLB(){
+        this.cLB++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute dLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incDLB(){
+        this.dLB++;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -912,6 +1033,17 @@ public  class Scenario extends ApplicationDataset{
     }
 
 /**
+ *  inc attribute jLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incJLB(){
+        this.jLB++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  inc attribute timeResolution, mark dataset as dirty, mark dataset as not valid
  *
 */
@@ -939,7 +1071,7 @@ public  class Scenario extends ApplicationDataset{
 */
 
     public String prettyString(){
-        return getDirty()+ " " +getId()+ " " +getName()+ " " +getValid()+ " " +getDataFile()+ " " +getDataFileVersionNumber()+ " " +getDataGeneratorProperty().toColumnString()+ " " +getGanttLineHeight()+ " " +getGanttLinesPerPage()+ " " +getGanttProperty().toColumnString()+ " " +getGanttWidth()+ " " +getHasCumulative()+ " " +getHasDisjunctive()+ " " +getHasDowntime()+ " " +getHasDueDate()+ " " +getHasReleaseDate()+ " " +getHasSetupTime()+ " " +getHasTransportTime()+ " " +getHasWiP()+ " " +getHomeDir()+ " " +getHorizon()+ " " +getSolverProperty().toColumnString()+ " " +getStartDateTime()+ " " +getTimeResolution();
+        return getDirty()+ " " +getId()+ " " +getName()+ " " +getValid()+ " " +getCLB()+ " " +getDLB()+ " " +getDataFile()+ " " +getDataFileVersionNumber()+ " " +getDataGeneratorProperty().toColumnString()+ " " +getGanttLineHeight()+ " " +getGanttLinesPerPage()+ " " +getGanttProperty().toColumnString()+ " " +getGanttWidth()+ " " +getHasCumulative()+ " " +getHasDisjunctive()+ " " +getHasDowntime()+ " " +getHasDueDate()+ " " +getHasReleaseDate()+ " " +getHasSetupTime()+ " " +getHasTransportTime()+ " " +getHasWiP()+ " " +getHomeDir()+ " " +getHorizon()+ " " +getJLB()+ " " +getSolverProperty().toColumnString()+ " " +getStartDateTime()+ " " +getTimeResolution();
     }
 
 /**
@@ -964,6 +1096,8 @@ public  class Scenario extends ApplicationDataset{
             " id=\""+toXMLId()+"\""+
             " name=\""+toXMLName()+"\""+
             " valid=\""+toXMLValid()+"\""+
+            " cLB=\""+toXMLCLB()+"\""+
+            " dLB=\""+toXMLDLB()+"\""+
             " dataFile=\""+toXMLDataFile()+"\""+
             " dataFileVersionNumber=\""+toXMLDataFileVersionNumber()+"\""+
             " dataGeneratorProperty=\""+toXMLDataGeneratorProperty()+"\""+
@@ -981,10 +1115,31 @@ public  class Scenario extends ApplicationDataset{
             " hasWiP=\""+toXMLHasWiP()+"\""+
             " homeDir=\""+toXMLHomeDir()+"\""+
             " horizon=\""+toXMLHorizon()+"\""+
+            " jLB=\""+toXMLJLB()+"\""+
             " solverProperty=\""+toXMLSolverProperty()+"\""+
             " startDateTime=\""+toXMLStartDateTime()+"\""+
             " timeResolution=\""+toXMLTimeResolution()+"\""+" />");
      }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLCLB(){
+        return this.getCLB().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLDLB(){
+        return this.getDLB().toString();
+    }
 
 /**
  * helper method for toXML(), prcess one attribute
@@ -1162,6 +1317,16 @@ public  class Scenario extends ApplicationDataset{
  * @return String
 */
 
+    String toXMLJLB(){
+        return this.getJLB().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
     String toXMLSolverProperty(){
         return "ID_"+this.getSolverProperty().getId().toString();
     }
@@ -1193,11 +1358,11 @@ public  class Scenario extends ApplicationDataset{
 */
 
     public static String toHTMLLabels(){
-        return "<tr><th>Scenario</th>"+"<th>Name</th>"+"<th>Dirty</th>"+"<th>Valid</th>"+"<th>DataFileVersionNumber</th>"+"<th>DataFile</th>"+"<th>HomeDir</th>"+"<th>StartDateTime</th>"+"<th>Horizon</th>"+"<th>TimeResolution</th>"+"<th>GanttWidth</th>"+"<th>GanttLinesPerPage</th>"+"<th>GanttLineHeight</th>"+"<th>SolverProperty</th>"+"<th>DataGeneratorProperty</th>"+"<th>GanttProperty</th>"+"<th>HasReleaseDate</th>"+"<th>HasDueDate</th>"+"<th>HasDisjunctive</th>"+"<th>HasCumulative</th>"+"<th>HasWiP</th>"+"<th>HasDowntime</th>"+"<th>HasSetupTime</th>"+"<th>HasTransportTime</th>"+"</tr>";
+        return "<tr><th>Scenario</th>"+"<th>Name</th>"+"<th>Dirty</th>"+"<th>Valid</th>"+"<th>DataFileVersionNumber</th>"+"<th>DataFile</th>"+"<th>HomeDir</th>"+"<th>StartDateTime</th>"+"<th>Horizon</th>"+"<th>TimeResolution</th>"+"<th>GanttWidth</th>"+"<th>GanttLinesPerPage</th>"+"<th>GanttLineHeight</th>"+"<th>SolverProperty</th>"+"<th>DataGeneratorProperty</th>"+"<th>GanttProperty</th>"+"<th>HasReleaseDate</th>"+"<th>HasDueDate</th>"+"<th>HasDisjunctive</th>"+"<th>HasCumulative</th>"+"<th>HasWiP</th>"+"<th>HasDowntime</th>"+"<th>HasSetupTime</th>"+"<th>HasTransportTime</th>"+"<th>JLB</th>"+"<th>CLB</th>"+"<th>DLB</th>"+"</tr>";
     }
 
     public String toHTML(){
-        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getDirty()+"</td>"+ " " +"<td>"+getValid()+"</td>"+ " " +"<td>"+getDataFileVersionNumber()+"</td>"+ " " +"<td>"+getDataFile()+"</td>"+ " " +"<td>"+getHomeDir()+"</td>"+ " " +"<td>"+getStartDateTime()+"</td>"+ " " +"<td>"+getHorizon()+"</td>"+ " " +"<td>"+getTimeResolution()+"</td>"+ " " +"<td>"+getGanttWidth()+"</td>"+ " " +"<td>"+getGanttLinesPerPage()+"</td>"+ " " +"<td>"+getGanttLineHeight()+"</td>"+ " " +"<td>"+getSolverProperty().toColumnString()+"</td>"+ " " +"<td>"+getDataGeneratorProperty().toColumnString()+"</td>"+ " " +"<td>"+getGanttProperty().toColumnString()+"</td>"+ " " +"<td>"+getHasReleaseDate()+"</td>"+ " " +"<td>"+getHasDueDate()+"</td>"+ " " +"<td>"+getHasDisjunctive()+"</td>"+ " " +"<td>"+getHasCumulative()+"</td>"+ " " +"<td>"+getHasWiP()+"</td>"+ " " +"<td>"+getHasDowntime()+"</td>"+ " " +"<td>"+getHasSetupTime()+"</td>"+ " " +"<td>"+getHasTransportTime()+"</td>"+"</tr>";
+        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getDirty()+"</td>"+ " " +"<td>"+getValid()+"</td>"+ " " +"<td>"+getDataFileVersionNumber()+"</td>"+ " " +"<td>"+getDataFile()+"</td>"+ " " +"<td>"+getHomeDir()+"</td>"+ " " +"<td>"+getStartDateTime()+"</td>"+ " " +"<td>"+getHorizon()+"</td>"+ " " +"<td>"+getTimeResolution()+"</td>"+ " " +"<td>"+getGanttWidth()+"</td>"+ " " +"<td>"+getGanttLinesPerPage()+"</td>"+ " " +"<td>"+getGanttLineHeight()+"</td>"+ " " +"<td>"+getSolverProperty().toColumnString()+"</td>"+ " " +"<td>"+getDataGeneratorProperty().toColumnString()+"</td>"+ " " +"<td>"+getGanttProperty().toColumnString()+"</td>"+ " " +"<td>"+getHasReleaseDate()+"</td>"+ " " +"<td>"+getHasDueDate()+"</td>"+ " " +"<td>"+getHasDisjunctive()+"</td>"+ " " +"<td>"+getHasCumulative()+"</td>"+ " " +"<td>"+getHasWiP()+"</td>"+ " " +"<td>"+getHasDowntime()+"</td>"+ " " +"<td>"+getHasSetupTime()+"</td>"+ " " +"<td>"+getHasTransportTime()+"</td>"+ " " +"<td>"+getJLB()+"</td>"+ " " +"<td>"+getCLB()+"</td>"+ " " +"<td>"+getDLB()+"</td>"+"</tr>";
     }
 
 /**
@@ -1236,6 +1401,12 @@ public  class Scenario extends ApplicationDataset{
 */
 
     public Boolean applicationEqual(Scenario b){
+      if(!this.getCLB().equals(b.getCLB())){
+         System.out.println("CLB");
+        }
+      if(!this.getDLB().equals(b.getDLB())){
+         System.out.println("DLB");
+        }
       if(!this.getDataFile().equals(b.getDataFile())){
          System.out.println("DataFile");
         }
@@ -1287,6 +1458,9 @@ public  class Scenario extends ApplicationDataset{
       if(!this.getHorizon().equals(b.getHorizon())){
          System.out.println("Horizon");
         }
+      if(!this.getJLB().equals(b.getJLB())){
+         System.out.println("JLB");
+        }
       if(!this.getName().equals(b.getName())){
          System.out.println("Name");
         }
@@ -1299,7 +1473,9 @@ public  class Scenario extends ApplicationDataset{
       if(!this.getTimeResolution().equals(b.getTimeResolution())){
          System.out.println("TimeResolution");
         }
-        return  this.getDataFile().equals(b.getDataFile()) &&
+        return  this.getCLB().equals(b.getCLB()) &&
+          this.getDLB().equals(b.getDLB()) &&
+          this.getDataFile().equals(b.getDataFile()) &&
           this.getDataFileVersionNumber().equals(b.getDataFileVersionNumber()) &&
           this.getDataGeneratorProperty().applicationSame(b.getDataGeneratorProperty()) &&
           this.getGanttLineHeight().equals(b.getGanttLineHeight()) &&
@@ -1316,6 +1492,7 @@ public  class Scenario extends ApplicationDataset{
           this.getHasWiP().equals(b.getHasWiP()) &&
           this.getHomeDir().equals(b.getHomeDir()) &&
           this.getHorizon().equals(b.getHorizon()) &&
+          this.getJLB().equals(b.getJLB()) &&
           this.getName().equals(b.getName()) &&
           this.getSolverProperty().applicationSame(b.getSolverProperty()) &&
           this.getStartDateTime().applicationEqual(b.getStartDateTime()) &&

@@ -51,6 +51,9 @@ public class PieChartController extends ChartController {
 		attributeNames.add("hasDowntime");
 		attributeNames.add("hasSetupTime");
 		attributeNames.add("hasTransportTime");
+		attributeNames.add("jLB");
+		attributeNames.add("cLB");
+		attributeNames.add("dLB");
 		choicesMap.put("Scenario", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("name");

@@ -29,6 +29,9 @@ public class BarChartController extends ChartController {
 		attributeNames.add("ganttWidth");
 		attributeNames.add("ganttLinesPerPage");
 		attributeNames.add("ganttLineHeight");
+		attributeNames.add("jLB");
+		attributeNames.add("cLB");
+		attributeNames.add("dLB");
 		choicesMap.put("Scenario", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		attributeNames.add("weightMakespan");

@@ -49,7 +49,7 @@ public class TestAll {
     public static void main(String[] args) {
         Scenario base = new Scenario();
         boolean overWrite = false;
-        int timeout = 540;
+        int timeout = 1800;
         int seed=42;
         int runs=22;
         int nrThreads = 20;
@@ -81,8 +81,8 @@ public class TestAll {
 //        analyzeAll(base,"cfssomewait/resultsprecCPSat/","CFS prec (CPSat)","cfsprecCPSat","CPSat");
 //        analyzeAll(base,"cfssomewait/resultssomewait/","CFS (CPO)","cfssomewaitCPO","CPO");
 //        analyzeAll(base,"cfssomewait/resultssomewaitCPSat/","CFS (CPSat)","cfssomewaitCPSat","CPSat");
-//        analyzeAll(base,"cfssomewait/resultsnowait/","CFS nowait (CPO)","cfsnowaitCPO","CPO");
-//        analyzeAll(base,"cfssomewait/resultsnowaitCPSat/","CFS nowait (CPSat)","cfsnowaitCPSat","CPSat");
+        analyzeAll(base,"cfssomewait/resultsnowait/","CFS nowait (CPO)","cfsnowaitCPO","CPO");
+        analyzeAll(base,"cfssomewait/resultsnowaitCPSat/","CFS nowait (CPSat)","cfsnowaitCPSat","CPSat");
 //        compareSummaries(base,"comparecfsnowait",false,"CPO","CPSat",
 //                "Comparison of CPO and CPSat for Results of CFS NoWait",GroupType.CFS);
 

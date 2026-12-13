@@ -108,6 +108,15 @@ public class ScenarioController extends Table3Controller {
 	@FXML
 	private TableColumn<Scenario, Boolean> hasTransportTime;
 
+	@FXML
+	private TableColumn<Scenario, Integer> jLB;
+
+	@FXML
+	private TableColumn<Scenario, Integer> cLB;
+
+	@FXML
+	private TableColumn<Scenario, Integer> dLB;
+
 	private GeneratedJfxApp mainApp;
 
 	@Override
@@ -208,6 +217,18 @@ public class ScenarioController extends Table3Controller {
 		choices.add("hasTransportTime");
 		hasTransportTime.setCellValueFactory(new HasTransportTimeCallback());
 		hasTransportTime.setCellFactory(CheckBoxTableCell.forTableColumn(hasTransportTime));
+		choices.add("jLB");
+		jLB.setCellValueFactory(new PropertyValueFactory<>("jLB"));
+		jLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		jLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setJLB(event.getNewValue()); mainApp.reset();});
+		choices.add("cLB");
+		cLB.setCellValueFactory(new PropertyValueFactory<>("cLB"));
+		cLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		cLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setCLB(event.getNewValue()); mainApp.reset();});
+		choices.add("dLB");
+		dLB.setCellValueFactory(new PropertyValueFactory<>("dLB"));
+		dLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		dLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setDLB(event.getNewValue()); mainApp.reset();});
 		initialize(choices);
 	}
 

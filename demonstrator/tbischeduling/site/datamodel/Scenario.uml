@@ -1,4 +1,6 @@
  class Scenario {
+Integer cLB
+Integer dLB
 String dataFile
 Double dataFileVersionNumber
 DataGeneratorProperty dataGeneratorProperty
@@ -16,6 +18,7 @@ Boolean hasTransportTime
 Boolean hasWiP
 String homeDir
 Integer horizon
+Integer jLB
 SolverProperty solverProperty
 DateTime startDateTime
 Integer timeResolution

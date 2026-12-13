@@ -91,7 +91,7 @@ public class ExportReport extends AbstractReport{
 
         ScatterPlot<Summary> sp1 = new ScatterPlot<>();
         groupMarkers(sp1);
-        sp1.addPlot("",base.getListSummary(), new ScatterPlotFunctions<>(this::group,this::diffFS,Summary::getGapFS));
+        sp1.addPlot("",base.getListSummary(), new ScatterPlotFunctions<>(this::group,this::diffFSPercent,Summary::getGapFS));
 
         sp1.title("FS Grouped Diff Local-CP (Colored by CP Gap Percent)").
                 xlabel("Group").
@@ -230,6 +230,10 @@ public class ExportReport extends AbstractReport{
 
     private int diffFS(Summary s){
         return s.getLocalFS()-s.getCpFS();
+    }
+
+    private double diffFSPercent(Summary s){
+        return 100.0*(s.getLocalFS()-s.getCpFS())/s.getCpFS();
     }
 
     private int diffPNW(Summary s){
