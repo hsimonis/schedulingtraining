@@ -644,15 +644,21 @@
 			<xs:attribute name="boundFS" use="required" type="xs:integer"/>
 			<xs:attribute name="boundNW" use="required" type="xs:integer"/>
 			<xs:attribute name="boundPNW" use="required" type="xs:integer"/>
+			<xs:attribute name="cLB" use="required" type="xs:integer"/>
 			<xs:attribute name="capacity" use="required" type="xs:integer"/>
+			<xs:attribute name="cpBoundFS" use="required" type="xs:integer"/>
+			<xs:attribute name="cpBoundNW" use="required" type="xs:integer"/>
+			<xs:attribute name="cpBoundPNW" use="required" type="xs:integer"/>
 			<xs:attribute name="cpFS" use="required" type="xs:integer"/>
 			<xs:attribute name="cpNW" use="required" type="xs:integer"/>
 			<xs:attribute name="cpPNW" use="required" type="xs:integer"/>
+			<xs:attribute name="dLB" use="required" type="xs:integer"/>
 			<xs:attribute name="fsCPOCost" use="required" type="xs:integer"/>
 			<xs:attribute name="fsCPSatCost" use="required" type="xs:integer"/>
 			<xs:attribute name="gapFS" use="required" type="xs:double"/>
 			<xs:attribute name="gapNW" use="required" type="xs:double"/>
 			<xs:attribute name="gapPNW" use="required" type="xs:double"/>
+			<xs:attribute name="jLB" use="required" type="xs:integer"/>
 			<xs:attribute name="localFS" use="required" type="xs:integer"/>
 			<xs:attribute name="localNW" use="required" type="xs:integer"/>
 			<xs:attribute name="localPNW" use="required" type="xs:integer"/>

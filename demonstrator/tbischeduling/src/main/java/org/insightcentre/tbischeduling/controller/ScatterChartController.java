@@ -1057,6 +1057,18 @@ public class ScatterChartController extends ChartXYFilterController {
 		filterNames.add("nwCPOCost");
 		attributeNames.add("nwCPSatCost");
 		filterNames.add("nwCPSatCost");
+		attributeNames.add("jLB");
+		filterNames.add("jLB");
+		attributeNames.add("cLB");
+		filterNames.add("cLB");
+		attributeNames.add("dLB");
+		filterNames.add("dLB");
+		attributeNames.add("cpBoundFS");
+		filterNames.add("cpBoundFS");
+		attributeNames.add("cpBoundPNW");
+		filterNames.add("cpBoundPNW");
+		attributeNames.add("cpBoundNW");
+		filterNames.add("cpBoundNW");
 		choicesMap.put("Summary", attributeNames);
 		filterMap.put("Summary", filterNames);
 		attributeNames = FXCollections.observableArrayList();

@@ -49,7 +49,7 @@ public class TestAll {
     public static void main(String[] args) {
         Scenario base = new Scenario();
         boolean overWrite = false;
-        int timeout = 1800;
+        int timeout = 540;
         int seed=42;
         int runs=22;
         int nrThreads = 20;
@@ -71,18 +71,18 @@ public class TestAll {
 //        testCfs("cfssomewait/","resultspreconlyCPSat/",CPSat,null,8,timeout,seed,overWrite,PrecedenceOnly);
 //        testCfs("cfssomewait/","resultsprec/",CPO,null,4,timeout,seed,0,overWrite,Precedence);
 //        testCfs("cfssomewait/","resultsprecCPSat/",CPSat,null,nrThreads,timeout,seed,0,overWrite,Precedence);
-//        testCfs("cfssomewait/","resultssomewait/",CPO,null,4,timeout,seed,0,overWrite,SomeWait);
-//        testCfs("cfssomewait/","resultssomewaitCPSat/",CPSat,null,nrThreads,timeout,seed,0,overWrite,SomeWait);
-        testCfs("cfssomewait/","resultsnowait/",CPO,null,4,timeout,seed,0,overWrite,NoWait);
-        testCfs("cfssomewait/","resultsnowaitCPSat/",CPSat,null,nrThreads,timeout,seed,0,overWrite,NoWait);
+        testCfs("cfssomewait/","resultssomewait/",CPO,null,4,timeout,seed,0,overWrite,SomeWait);
+        testCfs("cfssomewait/","resultssomewaitCPSat/",CPSat,null,nrThreads,timeout,seed,0,overWrite,SomeWait);
+//        testCfs("cfssomewait/","resultsnowait/",CPO,null,4,timeout,seed,0,overWrite,NoWait);
+//        testCfs("cfssomewait/","resultsnowaitCPSat/",CPSat,null,nrThreads,timeout,seed,0,overWrite,NoWait);
 //        analyzeAll(base,"cfssomewait/resultspreconly/","CFS prec only (CPO)","cfspreconlyCPO","CPO");
 //        analyzeAll(base,"cfssomewait/resultspreconlyCPSat/","CFS prec only (CPSat)","cfspreconlyCPSat","CPSat");
 //        analyzeAll(base,"cfssomewait/resultsprec/","CFS prec (CPO)","cfsprecCPO","CPO");
 //        analyzeAll(base,"cfssomewait/resultsprecCPSat/","CFS prec (CPSat)","cfsprecCPSat","CPSat");
-//        analyzeAll(base,"cfssomewait/resultssomewait/","CFS (CPO)","cfssomewaitCPO","CPO");
-//        analyzeAll(base,"cfssomewait/resultssomewaitCPSat/","CFS (CPSat)","cfssomewaitCPSat","CPSat");
-        analyzeAll(base,"cfssomewait/resultsnowait/","CFS nowait (CPO)","cfsnowaitCPO","CPO");
-        analyzeAll(base,"cfssomewait/resultsnowaitCPSat/","CFS nowait (CPSat)","cfsnowaitCPSat","CPSat");
+        analyzeAll(base,"cfssomewait/resultssomewait/","CFS (CPO)","cfssomewaitCPO","CPO");
+        analyzeAll(base,"cfssomewait/resultssomewaitCPSat/","CFS (CPSat)","cfssomewaitCPSat","CPSat");
+//        analyzeAll(base,"cfssomewait/resultsnowait/","CFS nowait (CPO)","cfsnowaitCPO","CPO");
+//        analyzeAll(base,"cfssomewait/resultsnowaitCPSat/","CFS nowait (CPSat)","cfsnowaitCPSat","CPSat");
 //        compareSummaries(base,"comparecfsnowait",false,"CPO","CPSat",
 //                "Comparison of CPO and CPSat for Results of CFS NoWait",GroupType.CFS);
 
@@ -454,9 +454,14 @@ public class TestAll {
         assert(resultDir.endsWith("/"));
         requiresDirectory(importDir+resultDir);
         List<String> list =  listFilesUsingJavaIO(importDir,".txt");
+        String boundsFile = "reports/bounds.csv";
+
+        try{
+        PrintWriter out = new PrintWriter(boundsFile);
+        out.printf("JLB,CLB,DLB\n");
 
         for(String fileName:list.stream().sorted(Comparator.comparing(TestAll::hfsNr)).toList()) {
-            String outputFile = importDir+resultDir+ fileName.replaceAll(".txt",".json");
+            String outputFile = importDir + resultDir + fileName.replaceAll(".txt", ".json");
 //            String outputFile = importDir+resultDir+ fileName.replaceAll(".txt","_"+seed+"_"+nrThreads+"_"+nr+".json");
             if (overWrite || (!new File(outputFile).exists()/* && fileName.startsWith("445_")*/)) {
                 info("trying file " + fileName);
@@ -469,7 +474,7 @@ public class TestAll {
                 base.setStartDateTime(new DateTime(2024, 10, 1, 0, 0));
 
                 // define the format version of the datafiles
-                new ReadCFSSomeWaitFile(base, new File(importDir + fileName),noWaitChoice);
+                new ReadCFSSomeWaitFile(base, new File(importDir + fileName), noWaitChoice);
                 SolverRun test = new SolverRun(base);
                 test.setName(fileName);
                 test.setSolverStatus(ToRun);
@@ -489,6 +494,8 @@ public class TestAll {
                 test.setNrThreads(nrThreads);
                 test.setSeed(seed);
 
+                out.printf("%d,%d,%d\n", base.getJLB(), base.getCLB(), base.getDLB());
+
 //            info("Nr SolverRun " + base.getListSolverRun().size());
                 for (SolverRun run : base.getListSolverRun().stream().filter(x -> x.getSolverStatus() == ToRun).toList()) {
                     info("Running " + run.getName());
@@ -504,8 +511,14 @@ public class TestAll {
 
                 }
                 new WriteData(base).toFile(new File(outputFile), 2);
-            }
 
+
+            }
+        }
+        out.close();
+
+        } catch(IOException e){
+            severe("Cannot write file "+boundsFile+", exception "+e.getMessage());
         }
 
     }

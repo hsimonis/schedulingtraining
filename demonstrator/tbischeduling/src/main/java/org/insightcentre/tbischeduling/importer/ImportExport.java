@@ -38,10 +38,22 @@ public class ImportExport extends ImportCSV{
                     int localNW = readInteger(nextLine[col++]);
                     gap = nextLine[col++];
                     assert(gap.isEmpty());
+                    int cpFSa = readInteger(nextLine[col++]);
+                    int cpPNWa = readInteger(nextLine[col++]);
+                    int cpNWa = readInteger(nextLine[col++]);
+                    gap = nextLine[col++];
+                    int precOnly = readInteger(nextLine[col++]);
+                    int jlb = readInteger(nextLine[col++]);
+                    assert(precOnly==jlb);
+                    int clb = readInteger(nextLine[col++]);
+                    int dlb = readInteger(nextLine[col++]);
+                    int cpBoundFS = readInteger(nextLine[col++]);
+                    int cpBoundPNW = readInteger(nextLine[col++]);
+                    int cpBoundNW = readInteger(nextLine[col++]);
 
                     //skip over deduced stuff
  //                   col = 51;
-                    col=42;
+                    col=45;
                     String fsCPOType = nextLine[col++];
                     double fsCPOTime = readDouble(nextLine[col++]);
                     int fsCPOCost = readInteger(nextLine[col++]);
@@ -91,6 +103,9 @@ public class ImportExport extends ImportCSV{
                     int cpFS = Math.min(fsCPOCost,fsCPSatCost);
                     int cpPNW = Math.min(pnwCPOCost,pnwCPSatCost);
                     int cpNW = Math.min(nwCPOCost,nwCPSatCost);
+                    assert(cpFS == cpFSa);
+                    assert(cpPNW == cpPNWa);
+                    assert(cpNW == cpNWa);
 
                     int boundFS = Math.max(fsCPOBound,fsCPSatBound);
                     int boundPNW = Math.max(pnwCPOBound,pnwCPSatBound);
@@ -131,6 +146,13 @@ public class ImportExport extends ImportCSV{
 
                     s.setNwCPOCost(nwCPOCost);
                     s.setNwCPSatCost(nwCPSatCost);
+
+                    s.setJLB(jlb);
+                    s.setCLB(clb);
+                    s.setDLB(dlb);
+                    s.setCpBoundFS(cpBoundFS);
+                    s.setCpBoundPNW(cpBoundPNW);
+                    s.setCpBoundNW(cpBoundNW);
 
                     info(created+" "+localFS+" "+localPNW+" "+localNW+" "+cpFS+" "+cpPNW+" "+cpNW);
 

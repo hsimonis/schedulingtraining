@@ -384,6 +384,12 @@ public class BarChartController extends ChartController {
 		attributeNames.add("pnwCPSatCost");
 		attributeNames.add("nwCPOCost");
 		attributeNames.add("nwCPSatCost");
+		attributeNames.add("jLB");
+		attributeNames.add("cLB");
+		attributeNames.add("dLB");
+		attributeNames.add("cpBoundFS");
+		attributeNames.add("cpBoundPNW");
+		attributeNames.add("cpBoundNW");
 		choicesMap.put("Summary", attributeNames);
 		attributeNames = FXCollections.observableArrayList();
 		ObservableList<String> classes = FXCollections.observableArrayList();

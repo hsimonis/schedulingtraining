@@ -35,15 +35,15 @@ public class IntermediateResults extends AbstractReport {
 
     public static void main(String[] args) {
         Scenario base = new Scenario();
-        new ImportExport(base,"reports/","export1.csv");
+        new ImportExport(base,"reports/","export2.csv");
         new ExportReport(base,"reports/").produce("exportReport","Export Report","H. Simonis");
-//        compareSolvers(base);
+        compareSolvers(base);
 //        compareVariants(base);
 
      }
 
     private static void compareSolvers(Scenario base){
-        for(int i = 441;i<=480;i++) {
+        for(int i = 475;i<=480;i++) {
             instance = i;
             for (String v : new String[]{"prec", "nowait", "somewait"}) {
                 variant = v;
@@ -94,31 +94,31 @@ public class IntermediateResults extends AbstractReport {
         section("Intermediate");
         LinePlot<IntermediateSolution> lp = new LinePlot<>();
         lp.axisType(LogX);
-        lp.addPlot("Cost CPO",base.getListIntermediateSolution().stream().
+        lp.addPlot("Cost CPO","draw=green,mark options={draw=green,fill=green}",base.getListIntermediateSolution().stream().
                 filter(x->x.getSolverRun()==cpo).
                 toList(),
                 new LinePlotFunctions<>(IntermediateSolution::getTime,IntermediateSolution::getCost));
-        lp.addPlot("Cost CPSat",base.getListIntermediateSolution().stream().
+        lp.addPlot("Cost CPSat","draw=blue,mark options={draw=blue,fill=blue}",base.getListIntermediateSolution().stream().
                         filter(x->x.getSolverRun()==cpSat).
                         toList(),
                 new LinePlotFunctions<>(IntermediateSolution::getTime,IntermediateSolution::getCost));
-        lp.addPlot("Cost LS",base.getListIntermediateSolution().stream().
+        lp.addPlot("Cost LS","draw=red,mark options={draw=red,fill=red}",base.getListIntermediateSolution().stream().
                         filter(x->x.getSolverRun()==ls).
                         toList(),
                 new LinePlotFunctions<>(IntermediateSolution::getTime,IntermediateSolution::getCost));
-        lp.addPlot("Bound CPO",base.getListIntermediateSolution().stream().
+        lp.addPlot("Bound CPO","draw=green,mark options={draw=green,fill=green}",base.getListIntermediateSolution().stream().
                 filter(x->x.getSolverRun()==cpo).
                 toList(),
                 new LinePlotFunctions<>(IntermediateSolution::getTime,IntermediateSolution::getBound));
-        lp.addPlot("Bound CPSat",base.getListIntermediateSolution().stream().
+        lp.addPlot("Bound CPSat","draw=blue,mark options={draw=blue,fill=blue}",base.getListIntermediateSolution().stream().
                 filter(x->x.getSolverRun()==cpSat).
                 toList(),
                 new LinePlotFunctions<>(IntermediateSolution::getTime,IntermediateSolution::getBound));
-        lp.title("Intermediate Solutions for Instance "+instance+" "+variant).
+        lp.//title("Intermediate Solutions for Instance "+instance+" "+variant).
                 xlabel("Time (s)").
                 ylabel("Cost").
-                width(23).height(12).
-                generate().latex(tex);
+                width(13).height(10).
+                generate().fileLatex("reports/","interfig"+instance+variant,tex);
     }
 
 

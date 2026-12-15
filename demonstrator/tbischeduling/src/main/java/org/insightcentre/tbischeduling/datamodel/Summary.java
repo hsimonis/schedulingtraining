@@ -112,7 +112,35 @@ public  class Summary extends ApplicationObject{
  *
 */
 
+    public Integer cLB;
+
+/**
+ *  
+ *
+*/
+
     public Integer capacity;
+
+/**
+ *  
+ *
+*/
+
+    public Integer cpBoundFS;
+
+/**
+ *  
+ *
+*/
+
+    public Integer cpBoundNW;
+
+/**
+ *  
+ *
+*/
+
+    public Integer cpBoundPNW;
 
 /**
  *  
@@ -134,6 +162,13 @@ public  class Summary extends ApplicationObject{
 */
 
     public Integer cpPNW;
+
+/**
+ *  
+ *
+*/
+
+    public Integer dLB;
 
 /**
  *  
@@ -169,6 +204,13 @@ public  class Summary extends ApplicationObject{
 */
 
     public Double gapPNW;
+
+/**
+ *  
+ *
+*/
+
+    public Integer jLB;
 
 /**
  *  
@@ -262,15 +304,21 @@ public  class Summary extends ApplicationObject{
         setBoundFS(0);
         setBoundNW(0);
         setBoundPNW(0);
+        setCLB(0);
         setCapacity(0);
+        setCpBoundFS(0);
+        setCpBoundNW(0);
+        setCpBoundPNW(0);
         setCpFS(0);
         setCpNW(0);
         setCpPNW(0);
+        setDLB(0);
         setFsCPOCost(0);
         setFsCPSatCost(0);
         setGapFS(0.0);
         setGapNW(0.0);
         setGapPNW(0.0);
+        setJLB(0);
         setLocalFS(0);
         setLocalNW(0);
         setLocalPNW(0);
@@ -297,15 +345,21 @@ public  class Summary extends ApplicationObject{
             Integer boundFS,
             Integer boundNW,
             Integer boundPNW,
+            Integer cLB,
             Integer capacity,
+            Integer cpBoundFS,
+            Integer cpBoundNW,
+            Integer cpBoundPNW,
             Integer cpFS,
             Integer cpNW,
             Integer cpPNW,
+            Integer dLB,
             Integer fsCPOCost,
             Integer fsCPSatCost,
             Double gapFS,
             Double gapNW,
             Double gapPNW,
+            Integer jLB,
             Integer localFS,
             Integer localNW,
             Integer localPNW,
@@ -322,15 +376,21 @@ public  class Summary extends ApplicationObject{
         setBoundFS(boundFS);
         setBoundNW(boundNW);
         setBoundPNW(boundPNW);
+        setCLB(cLB);
         setCapacity(capacity);
+        setCpBoundFS(cpBoundFS);
+        setCpBoundNW(cpBoundNW);
+        setCpBoundPNW(cpBoundPNW);
         setCpFS(cpFS);
         setCpNW(cpNW);
         setCpPNW(cpPNW);
+        setDLB(dLB);
         setFsCPOCost(fsCPOCost);
         setFsCPSatCost(fsCPSatCost);
         setGapFS(gapFS);
         setGapNW(gapNW);
         setGapPNW(gapPNW);
+        setJLB(jLB);
         setLocalFS(localFS);
         setLocalNW(localNW);
         setLocalPNW(localPNW);
@@ -351,15 +411,21 @@ public  class Summary extends ApplicationObject{
             other.boundFS,
             other.boundNW,
             other.boundPNW,
+            other.cLB,
             other.capacity,
+            other.cpBoundFS,
+            other.cpBoundNW,
+            other.cpBoundPNW,
             other.cpFS,
             other.cpNW,
             other.cpPNW,
+            other.dLB,
             other.fsCPOCost,
             other.fsCPSatCost,
             other.gapFS,
             other.gapNW,
             other.gapPNW,
+            other.jLB,
             other.localFS,
             other.localNW,
             other.localPNW,
@@ -414,6 +480,16 @@ public  class Summary extends ApplicationObject{
     }
 
 /**
+ *  get attribute cLB
+ *
+ * @return Integer
+*/
+
+    public Integer getCLB(){
+        return this.cLB;
+    }
+
+/**
  *  get attribute capacity
  *
  * @return Integer
@@ -421,6 +497,36 @@ public  class Summary extends ApplicationObject{
 
     public Integer getCapacity(){
         return this.capacity;
+    }
+
+/**
+ *  get attribute cpBoundFS
+ *
+ * @return Integer
+*/
+
+    public Integer getCpBoundFS(){
+        return this.cpBoundFS;
+    }
+
+/**
+ *  get attribute cpBoundNW
+ *
+ * @return Integer
+*/
+
+    public Integer getCpBoundNW(){
+        return this.cpBoundNW;
+    }
+
+/**
+ *  get attribute cpBoundPNW
+ *
+ * @return Integer
+*/
+
+    public Integer getCpBoundPNW(){
+        return this.cpBoundPNW;
     }
 
 /**
@@ -451,6 +557,16 @@ public  class Summary extends ApplicationObject{
 
     public Integer getCpPNW(){
         return this.cpPNW;
+    }
+
+/**
+ *  get attribute dLB
+ *
+ * @return Integer
+*/
+
+    public Integer getDLB(){
+        return this.dLB;
     }
 
 /**
@@ -501,6 +617,16 @@ public  class Summary extends ApplicationObject{
 
     public Double getGapPNW(){
         return this.gapPNW;
+    }
+
+/**
+ *  get attribute jLB
+ *
+ * @return Integer
+*/
+
+    public Integer getJLB(){
+        return this.jLB;
     }
 
 /**
@@ -640,6 +766,18 @@ public  class Summary extends ApplicationObject{
     }
 
 /**
+ *  set attribute cLB, mark dataset as dirty, mark dataset as not valid
+@param cLB Integer
+ *
+*/
+
+    public void setCLB(Integer cLB){
+        this.cLB = cLB;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  set attribute capacity, mark dataset as dirty, mark dataset as not valid
 @param capacity Integer
  *
@@ -647,6 +785,42 @@ public  class Summary extends ApplicationObject{
 
     public void setCapacity(Integer capacity){
         this.capacity = capacity;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute cpBoundFS, mark dataset as dirty, mark dataset as not valid
+@param cpBoundFS Integer
+ *
+*/
+
+    public void setCpBoundFS(Integer cpBoundFS){
+        this.cpBoundFS = cpBoundFS;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute cpBoundNW, mark dataset as dirty, mark dataset as not valid
+@param cpBoundNW Integer
+ *
+*/
+
+    public void setCpBoundNW(Integer cpBoundNW){
+        this.cpBoundNW = cpBoundNW;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute cpBoundPNW, mark dataset as dirty, mark dataset as not valid
+@param cpBoundPNW Integer
+ *
+*/
+
+    public void setCpBoundPNW(Integer cpBoundPNW){
+        this.cpBoundPNW = cpBoundPNW;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -683,6 +857,18 @@ public  class Summary extends ApplicationObject{
 
     public void setCpPNW(Integer cpPNW){
         this.cpPNW = cpPNW;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute dLB, mark dataset as dirty, mark dataset as not valid
+@param dLB Integer
+ *
+*/
+
+    public void setDLB(Integer dLB){
+        this.dLB = dLB;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -743,6 +929,18 @@ public  class Summary extends ApplicationObject{
 
     public void setGapPNW(Double gapPNW){
         this.gapPNW = gapPNW;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  set attribute jLB, mark dataset as dirty, mark dataset as not valid
+@param jLB Integer
+ *
+*/
+
+    public void setJLB(Integer jLB){
+        this.jLB = jLB;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -901,12 +1099,56 @@ public  class Summary extends ApplicationObject{
     }
 
 /**
+ *  inc attribute cLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incCLB(){
+        this.cLB++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  inc attribute capacity, mark dataset as dirty, mark dataset as not valid
  *
 */
 
     public void incCapacity(){
         this.capacity++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute cpBoundFS, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incCpBoundFS(){
+        this.cpBoundFS++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute cpBoundNW, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incCpBoundNW(){
+        this.cpBoundNW++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute cpBoundPNW, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incCpBoundPNW(){
+        this.cpBoundPNW++;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -945,6 +1187,17 @@ public  class Summary extends ApplicationObject{
     }
 
 /**
+ *  inc attribute dLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incDLB(){
+        this.dLB++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
  *  inc attribute fsCPOCost, mark dataset as dirty, mark dataset as not valid
  *
 */
@@ -962,6 +1215,17 @@ public  class Summary extends ApplicationObject{
 
     public void incFsCPSatCost(){
         this.fsCPSatCost++;
+        getApplicationDataset().setDirty(true);
+        getApplicationDataset().setValid(false);
+    }
+
+/**
+ *  inc attribute jLB, mark dataset as dirty, mark dataset as not valid
+ *
+*/
+
+    public void incJLB(){
+        this.jLB++;
         getApplicationDataset().setDirty(true);
         getApplicationDataset().setValid(false);
     }
@@ -1093,7 +1357,7 @@ public  class Summary extends ApplicationObject{
 */
 
     public String prettyString(){
-        return ""+ " " +getId()+ " " +getName()+ " " +getBoundFS()+ " " +getBoundNW()+ " " +getBoundPNW()+ " " +getCapacity()+ " " +getCpFS()+ " " +getCpNW()+ " " +getCpPNW()+ " " +getFsCPOCost()+ " " +getFsCPSatCost()+ " " +getGapFS()+ " " +getGapNW()+ " " +getGapPNW()+ " " +getLocalFS()+ " " +getLocalNW()+ " " +getLocalPNW()+ " " +getNr()+ " " +getNrJobs()+ " " +getNrStages()+ " " +getNwCPOCost()+ " " +getNwCPSatCost()+ " " +getPnwCPOCost()+ " " +getPnwCPSatCost();
+        return ""+ " " +getId()+ " " +getName()+ " " +getBoundFS()+ " " +getBoundNW()+ " " +getBoundPNW()+ " " +getCLB()+ " " +getCapacity()+ " " +getCpBoundFS()+ " " +getCpBoundNW()+ " " +getCpBoundPNW()+ " " +getCpFS()+ " " +getCpNW()+ " " +getCpPNW()+ " " +getDLB()+ " " +getFsCPOCost()+ " " +getFsCPSatCost()+ " " +getGapFS()+ " " +getGapNW()+ " " +getGapPNW()+ " " +getJLB()+ " " +getLocalFS()+ " " +getLocalNW()+ " " +getLocalPNW()+ " " +getNr()+ " " +getNrJobs()+ " " +getNrStages()+ " " +getNwCPOCost()+ " " +getNwCPSatCost()+ " " +getPnwCPOCost()+ " " +getPnwCPSatCost();
     }
 
 /**
@@ -1120,15 +1384,21 @@ public  class Summary extends ApplicationObject{
             " boundFS=\""+toXMLBoundFS()+"\""+
             " boundNW=\""+toXMLBoundNW()+"\""+
             " boundPNW=\""+toXMLBoundPNW()+"\""+
+            " cLB=\""+toXMLCLB()+"\""+
             " capacity=\""+toXMLCapacity()+"\""+
+            " cpBoundFS=\""+toXMLCpBoundFS()+"\""+
+            " cpBoundNW=\""+toXMLCpBoundNW()+"\""+
+            " cpBoundPNW=\""+toXMLCpBoundPNW()+"\""+
             " cpFS=\""+toXMLCpFS()+"\""+
             " cpNW=\""+toXMLCpNW()+"\""+
             " cpPNW=\""+toXMLCpPNW()+"\""+
+            " dLB=\""+toXMLDLB()+"\""+
             " fsCPOCost=\""+toXMLFsCPOCost()+"\""+
             " fsCPSatCost=\""+toXMLFsCPSatCost()+"\""+
             " gapFS=\""+toXMLGapFS()+"\""+
             " gapNW=\""+toXMLGapNW()+"\""+
             " gapPNW=\""+toXMLGapPNW()+"\""+
+            " jLB=\""+toXMLJLB()+"\""+
             " localFS=\""+toXMLLocalFS()+"\""+
             " localNW=\""+toXMLLocalNW()+"\""+
             " localPNW=\""+toXMLLocalPNW()+"\""+
@@ -1177,8 +1447,48 @@ public  class Summary extends ApplicationObject{
  * @return String
 */
 
+    String toXMLCLB(){
+        return this.getCLB().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
     String toXMLCapacity(){
         return this.getCapacity().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLCpBoundFS(){
+        return this.getCpBoundFS().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLCpBoundNW(){
+        return this.getCpBoundNW().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLCpBoundPNW(){
+        return this.getCpBoundPNW().toString();
     }
 
 /**
@@ -1209,6 +1519,16 @@ public  class Summary extends ApplicationObject{
 
     String toXMLCpPNW(){
         return this.getCpPNW().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLDLB(){
+        return this.getDLB().toString();
     }
 
 /**
@@ -1259,6 +1579,16 @@ public  class Summary extends ApplicationObject{
 
     String toXMLGapPNW(){
         return this.getGapPNW().toString();
+    }
+
+/**
+ * helper method for toXML(), prcess one attribute
+ * probably useless on its own
+ * @return String
+*/
+
+    String toXMLJLB(){
+        return this.getJLB().toString();
     }
 
 /**
@@ -1368,11 +1698,11 @@ public  class Summary extends ApplicationObject{
 */
 
     public static String toHTMLLabels(){
-        return "<tr><th>Summary</th>"+"<th>Name</th>"+"<th>Nr</th>"+"<th>NrJobs</th>"+"<th>NrStages</th>"+"<th>Capacity</th>"+"<th>LocalFS</th>"+"<th>LocalPNW</th>"+"<th>LocalNW</th>"+"<th>CpFS</th>"+"<th>CpPNW</th>"+"<th>CpNW</th>"+"<th>BoundFS</th>"+"<th>BoundPNW</th>"+"<th>BoundNW</th>"+"<th>GapFS</th>"+"<th>GapPNW</th>"+"<th>GapNW</th>"+"<th>FsCPOCost</th>"+"<th>FsCPSatCost</th>"+"<th>PnwCPOCost</th>"+"<th>PnwCPSatCost</th>"+"<th>NwCPOCost</th>"+"<th>NwCPSatCost</th>"+"</tr>";
+        return "<tr><th>Summary</th>"+"<th>Name</th>"+"<th>Nr</th>"+"<th>NrJobs</th>"+"<th>NrStages</th>"+"<th>Capacity</th>"+"<th>LocalFS</th>"+"<th>LocalPNW</th>"+"<th>LocalNW</th>"+"<th>CpFS</th>"+"<th>CpPNW</th>"+"<th>CpNW</th>"+"<th>BoundFS</th>"+"<th>BoundPNW</th>"+"<th>BoundNW</th>"+"<th>GapFS</th>"+"<th>GapPNW</th>"+"<th>GapNW</th>"+"<th>FsCPOCost</th>"+"<th>FsCPSatCost</th>"+"<th>PnwCPOCost</th>"+"<th>PnwCPSatCost</th>"+"<th>NwCPOCost</th>"+"<th>NwCPSatCost</th>"+"<th>JLB</th>"+"<th>CLB</th>"+"<th>DLB</th>"+"<th>CpBoundFS</th>"+"<th>CpBoundPNW</th>"+"<th>CpBoundNW</th>"+"</tr>";
     }
 
     public String toHTML(){
-        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getNr()+"</td>"+ " " +"<td>"+getNrJobs()+"</td>"+ " " +"<td>"+getNrStages()+"</td>"+ " " +"<td>"+getCapacity()+"</td>"+ " " +"<td>"+getLocalFS()+"</td>"+ " " +"<td>"+getLocalPNW()+"</td>"+ " " +"<td>"+getLocalNW()+"</td>"+ " " +"<td>"+getCpFS()+"</td>"+ " " +"<td>"+getCpPNW()+"</td>"+ " " +"<td>"+getCpNW()+"</td>"+ " " +"<td>"+getBoundFS()+"</td>"+ " " +"<td>"+getBoundPNW()+"</td>"+ " " +"<td>"+getBoundNW()+"</td>"+ " " +"<td>"+getGapFS()+"</td>"+ " " +"<td>"+getGapPNW()+"</td>"+ " " +"<td>"+getGapNW()+"</td>"+ " " +"<td>"+getFsCPOCost()+"</td>"+ " " +"<td>"+getFsCPSatCost()+"</td>"+ " " +"<td>"+getPnwCPOCost()+"</td>"+ " " +"<td>"+getPnwCPSatCost()+"</td>"+ " " +"<td>"+getNwCPOCost()+"</td>"+ " " +"<td>"+getNwCPSatCost()+"</td>"+"</tr>";
+        return "<tr><th>&nbsp;</th>"+"<td>"+getName()+"</td>"+ " " +"<td>"+getNr()+"</td>"+ " " +"<td>"+getNrJobs()+"</td>"+ " " +"<td>"+getNrStages()+"</td>"+ " " +"<td>"+getCapacity()+"</td>"+ " " +"<td>"+getLocalFS()+"</td>"+ " " +"<td>"+getLocalPNW()+"</td>"+ " " +"<td>"+getLocalNW()+"</td>"+ " " +"<td>"+getCpFS()+"</td>"+ " " +"<td>"+getCpPNW()+"</td>"+ " " +"<td>"+getCpNW()+"</td>"+ " " +"<td>"+getBoundFS()+"</td>"+ " " +"<td>"+getBoundPNW()+"</td>"+ " " +"<td>"+getBoundNW()+"</td>"+ " " +"<td>"+getGapFS()+"</td>"+ " " +"<td>"+getGapPNW()+"</td>"+ " " +"<td>"+getGapNW()+"</td>"+ " " +"<td>"+getFsCPOCost()+"</td>"+ " " +"<td>"+getFsCPSatCost()+"</td>"+ " " +"<td>"+getPnwCPOCost()+"</td>"+ " " +"<td>"+getPnwCPSatCost()+"</td>"+ " " +"<td>"+getNwCPOCost()+"</td>"+ " " +"<td>"+getNwCPSatCost()+"</td>"+ " " +"<td>"+getJLB()+"</td>"+ " " +"<td>"+getCLB()+"</td>"+ " " +"<td>"+getDLB()+"</td>"+ " " +"<td>"+getCpBoundFS()+"</td>"+ " " +"<td>"+getCpBoundPNW()+"</td>"+ " " +"<td>"+getCpBoundNW()+"</td>"+"</tr>";
     }
 
 /**
@@ -1498,8 +1828,20 @@ public  class Summary extends ApplicationObject{
       if(!this.getBoundPNW().equals(b.getBoundPNW())){
          System.out.println("BoundPNW");
         }
+      if(!this.getCLB().equals(b.getCLB())){
+         System.out.println("CLB");
+        }
       if(!this.getCapacity().equals(b.getCapacity())){
          System.out.println("Capacity");
+        }
+      if(!this.getCpBoundFS().equals(b.getCpBoundFS())){
+         System.out.println("CpBoundFS");
+        }
+      if(!this.getCpBoundNW().equals(b.getCpBoundNW())){
+         System.out.println("CpBoundNW");
+        }
+      if(!this.getCpBoundPNW().equals(b.getCpBoundPNW())){
+         System.out.println("CpBoundPNW");
         }
       if(!this.getCpFS().equals(b.getCpFS())){
          System.out.println("CpFS");
@@ -1509,6 +1851,9 @@ public  class Summary extends ApplicationObject{
         }
       if(!this.getCpPNW().equals(b.getCpPNW())){
          System.out.println("CpPNW");
+        }
+      if(!this.getDLB().equals(b.getDLB())){
+         System.out.println("DLB");
         }
       if(!this.getFsCPOCost().equals(b.getFsCPOCost())){
          System.out.println("FsCPOCost");
@@ -1524,6 +1869,9 @@ public  class Summary extends ApplicationObject{
         }
       if(!this.getGapPNW().equals(b.getGapPNW())){
          System.out.println("GapPNW");
+        }
+      if(!this.getJLB().equals(b.getJLB())){
+         System.out.println("JLB");
         }
       if(!this.getLocalFS().equals(b.getLocalFS())){
          System.out.println("LocalFS");
@@ -1561,15 +1909,21 @@ public  class Summary extends ApplicationObject{
         return  this.getBoundFS().equals(b.getBoundFS()) &&
           this.getBoundNW().equals(b.getBoundNW()) &&
           this.getBoundPNW().equals(b.getBoundPNW()) &&
+          this.getCLB().equals(b.getCLB()) &&
           this.getCapacity().equals(b.getCapacity()) &&
+          this.getCpBoundFS().equals(b.getCpBoundFS()) &&
+          this.getCpBoundNW().equals(b.getCpBoundNW()) &&
+          this.getCpBoundPNW().equals(b.getCpBoundPNW()) &&
           this.getCpFS().equals(b.getCpFS()) &&
           this.getCpNW().equals(b.getCpNW()) &&
           this.getCpPNW().equals(b.getCpPNW()) &&
+          this.getDLB().equals(b.getDLB()) &&
           this.getFsCPOCost().equals(b.getFsCPOCost()) &&
           this.getFsCPSatCost().equals(b.getFsCPSatCost()) &&
           this.getGapFS().equals(b.getGapFS()) &&
           this.getGapNW().equals(b.getGapNW()) &&
           this.getGapPNW().equals(b.getGapPNW()) &&
+          this.getJLB().equals(b.getJLB()) &&
           this.getLocalFS().equals(b.getLocalFS()) &&
           this.getLocalNW().equals(b.getLocalNW()) &&
           this.getLocalPNW().equals(b.getLocalPNW()) &&

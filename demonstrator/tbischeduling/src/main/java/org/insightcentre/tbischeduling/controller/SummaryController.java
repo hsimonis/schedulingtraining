@@ -95,6 +95,24 @@ public class SummaryController extends Table3Controller {
 	@FXML
 	private TableColumn<Summary, Integer> nwCPSatCost;
 
+	@FXML
+	private TableColumn<Summary, Integer> jLB;
+
+	@FXML
+	private TableColumn<Summary, Integer> cLB;
+
+	@FXML
+	private TableColumn<Summary, Integer> dLB;
+
+	@FXML
+	private TableColumn<Summary, Integer> cpBoundFS;
+
+	@FXML
+	private TableColumn<Summary, Integer> cpBoundPNW;
+
+	@FXML
+	private TableColumn<Summary, Integer> cpBoundNW;
+
 	private GeneratedJfxApp mainApp;
 
 	@Override
@@ -205,6 +223,30 @@ public class SummaryController extends Table3Controller {
 		nwCPSatCost.setCellValueFactory(new PropertyValueFactory<>("nwCPSatCost"));
 		nwCPSatCost.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
 		nwCPSatCost.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setNwCPSatCost(event.getNewValue()); mainApp.reset();});
+		choices.add("jLB");
+		jLB.setCellValueFactory(new PropertyValueFactory<>("jLB"));
+		jLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		jLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setJLB(event.getNewValue()); mainApp.reset();});
+		choices.add("cLB");
+		cLB.setCellValueFactory(new PropertyValueFactory<>("cLB"));
+		cLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		cLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setCLB(event.getNewValue()); mainApp.reset();});
+		choices.add("dLB");
+		dLB.setCellValueFactory(new PropertyValueFactory<>("dLB"));
+		dLB.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		dLB.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setDLB(event.getNewValue()); mainApp.reset();});
+		choices.add("cpBoundFS");
+		cpBoundFS.setCellValueFactory(new PropertyValueFactory<>("cpBoundFS"));
+		cpBoundFS.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		cpBoundFS.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setCpBoundFS(event.getNewValue()); mainApp.reset();});
+		choices.add("cpBoundPNW");
+		cpBoundPNW.setCellValueFactory(new PropertyValueFactory<>("cpBoundPNW"));
+		cpBoundPNW.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		cpBoundPNW.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setCpBoundPNW(event.getNewValue()); mainApp.reset();});
+		choices.add("cpBoundNW");
+		cpBoundNW.setCellValueFactory(new PropertyValueFactory<>("cpBoundNW"));
+		cpBoundNW.setCellFactory(TextFieldTableCell.forTableColumn(INTEGER_CONVERTER));
+		cpBoundNW.setOnEditCommit(event -> {table.getSelectionModel().getSelectedItem().setCpBoundNW(event.getNewValue()); mainApp.reset();});
 		initialize(choices);
 	}
 

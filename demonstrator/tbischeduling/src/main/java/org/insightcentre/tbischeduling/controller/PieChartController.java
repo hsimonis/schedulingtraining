@@ -684,6 +684,12 @@ public class PieChartController extends ChartController {
 		attributeNames.add("pnwCPSatCost");
 		attributeNames.add("nwCPOCost");
 		attributeNames.add("nwCPSatCost");
+		attributeNames.add("jLB");
+		attributeNames.add("cLB");
+		attributeNames.add("dLB");
+		attributeNames.add("cpBoundFS");
+		attributeNames.add("cpBoundPNW");
+		attributeNames.add("cpBoundNW");
 		choicesMap.put("Summary", attributeNames);
 		ObservableList<String> classes = FXCollections.observableArrayList();
 		classes.addAll(choicesMap.keySet());
